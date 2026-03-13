@@ -16,21 +16,14 @@ public class App {
             throw new RuntimeException("Expect at least number of threads and number of quotes. But got: " + args);
         }
 
-        try {
-            int threads = Integer.parseInt(args[0]);
-            int quotes = Integer.parseInt(args[1]);
 
-            CertificateUpdateGenerator certificateUpdateGenerator = new CertificateUpdateGenerator(threads, quotes);
-            Stream<CertificateUpdate> streams = certificateUpdateGenerator.generateQuotes();
-            streams.forEach(certificateUpdate -> {
-                System.out.println(certificateUpdate.toString());
-            });
+        int threads = Integer.parseInt(args[0]);
+        int quotes = Integer.parseInt(args[1]);
 
-        } catch (NumberFormatException e) {
-            System.out.println("Incorrect input provided");
-            throw new RuntimeException(e);
-        } catch (Exception e) {
-            throw new RuntimeException("Got error", e);
-        }
+        CertificateUpdateGenerator certificateUpdateGenerator = new CertificateUpdateGenerator(threads, quotes);
+        Stream<CertificateUpdate> streams = certificateUpdateGenerator.generateQuotes();
+        streams.forEach(certificateUpdate -> {
+            System.out.println(certificateUpdate.toString());
+        });
     }
 }

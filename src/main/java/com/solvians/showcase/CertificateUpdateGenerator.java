@@ -16,16 +16,16 @@ public class CertificateUpdateGenerator {
     }
 
     public Stream<CertificateUpdate> generateQuotes() {
-        ThreadLocalRandom random = ThreadLocalRandom.current();
+//        ThreadLocalRandom random = ThreadLocalRandom.current();
 
         // TODO: Implement me.
         ForkJoinPool jobPool = new ForkJoinPool(threads);
 
 
-        List<CertificateUpdate> updateList = new ArrayList<CertificateUpdate>();
-        for (int i = 0; i < threads * quotes; i++) {
-            updateList.add(new CertificateUpdate());
-        }
+//        List<CertificateUpdate> updateList = new ArrayList<CertificateUpdate>();
+//        for (int i = 0; i < threads * quotes; i++) {
+//            updateList.add(new CertificateUpdate());
+//        }
 
         try {
             List<CertificateUpdate> certificateUpdatesResult = jobPool.submit(() ->
@@ -40,6 +40,8 @@ public class CertificateUpdateGenerator {
 
         } catch (Exception e) {
             throw new RuntimeException("Execution failed", e);
+        } finally {
+            jobPool.shutdown();
         }
 
 //        return Stream.generate(CertificateUpdate::new).parallel().limit(quotes).map();
